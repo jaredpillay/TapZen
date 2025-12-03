@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import '../../../core/services/game_feedback_service.dart';
 
 class FidgetCube extends StatefulWidget {
   final Color primaryColor;
@@ -24,7 +23,6 @@ class _FidgetCubeState extends State<FidgetCube> {
 
   void _onSideTap(int index) {
     HapticFeedback.lightImpact();
-    GameFeedbackService.onCubeTap();
     setState(() {
       interactionCount++;
     });
@@ -33,7 +31,6 @@ class _FidgetCubeState extends State<FidgetCube> {
 
   void _onToggleSide(int index) {
     HapticFeedback.mediumImpact();
-    GameFeedbackService.onCubeToggle();
     setState(() {
       toggleStates[index] = !toggleStates[index];
       interactionCount++;

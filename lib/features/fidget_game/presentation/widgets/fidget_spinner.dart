@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
 import 'package:flutter/services.dart';
-import '../../../core/services/game_feedback_service.dart';
 
 class FidgetSpinner extends StatefulWidget {
   final Color primaryColor;
@@ -74,7 +73,7 @@ class _FidgetSpinnerState extends State<FidgetSpinner>
 
     if (_velocity > 2.0) {
       _isSpinning = true;
-      GameFeedbackService.onSpinnerStart();
+      HapticFeedback.lightImpact();
       widget.onSpun();
     }
   }
@@ -148,7 +147,7 @@ class SpinnerPainter extends CustomPainter {
     }
 
     // Three bearing circles
-    const angles = [0, 2.094, 4.188]; // 120 degrees apart
+    const angles = [0.0, 2.094, 4.188]; // 120 degrees apart
     for (double angle in angles) {
       final x = center.dx + 100 * math.cos(angle + rotation);
       final y = center.dy + 100 * math.sin(angle + rotation);

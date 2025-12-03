@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
-import '../../../core/theme/theme_manager.dart';
 import '../widgets/fidget_spinner.dart';
 import '../widgets/stress_meter.dart';
 
 class SpinnerScreen extends StatefulWidget {
-  final Function(AppThemeMode) onThemeChanged;
+  final Function(int) onThemeChanged;
 
   const SpinnerScreen({
     super.key,

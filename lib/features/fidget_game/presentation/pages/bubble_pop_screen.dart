@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
-import '../../../core/theme/theme_manager.dart';
 import '../widgets/bubble_pop_game.dart';
 import '../widgets/stress_meter.dart';
 
 class BubblePopScreen extends StatefulWidget {
-  final Function(AppThemeMode) onThemeChanged;
+  final Function(int) onThemeChanged;
 
   const BubblePopScreen({
     super.key,

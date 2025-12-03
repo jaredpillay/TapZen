@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import '../../../core/theme/theme_manager.dart';
 import '../widgets/game_mode_card.dart';
 
 class HomeScreen extends StatelessWidget {
-  final Function(AppThemeMode) onThemeChanged;
+  final Function(int) onThemeChanged;
 
   const HomeScreen({
     super.key,

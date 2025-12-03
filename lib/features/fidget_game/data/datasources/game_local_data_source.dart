@@ -40,8 +40,8 @@ class GameLocalDataSourceImpl implements GameLocalDataSource {
     score: 0,
   );
 
-  CubeStateModel _cubeState = CubeStateModel(
-    sides: const [
+  CubeStateModel _cubeState = const CubeStateModel(
+    sides: [
       CubeSideModel(
         id: 1,
         action: 'tap',

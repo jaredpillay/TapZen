@@ -311,8 +311,8 @@ class CubeRepositoryImpl implements CubeRepository {
   @override
   Future<Either<Failure, CubeState>> resetCube() async {
     try {
-      final newState = CubeStateModel(
-        sides: const [
+      final newState = const CubeStateModel(
+        sides: [
           CubeSideModel(
             id: 1,
             action: 'tap',

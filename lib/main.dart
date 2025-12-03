@@ -4,7 +4,6 @@ import 'core/theme/theme_manager.dart';
 import 'core/services/audio_service.dart';
 import 'core/services/notification_service.dart';
 import 'features/fidget_game/presentation/pages/home_screen.dart';
-import 'features/fidget_game/presentation/pages/game_screen.dart';
 import 'features/fidget_game/presentation/pages/spinner_screen.dart';
 import 'features/fidget_game/presentation/pages/bubble_pop_screen.dart';
 import 'features/fidget_game/presentation/pages/cube_screen.dart';
@@ -26,11 +25,11 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  AppThemeMode _currentTheme = AppThemeMode.pastel;
+  int _currentTheme = 0; // 0 = pastel, 1 = neon, 2 = wood
 
-  void _changeTheme(AppThemeMode theme) {
+  void _changeTheme(int theme) {
     setState(() {
-      _currentTheme = theme;
+      _currentTheme = theme.clamp(0, 2);
     });
   }
 
@@ -38,14 +37,14 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     ThemeData currentTheme;
     switch (_currentTheme) {
-      case AppThemeMode.pastel:
-        currentTheme = TapZenThemes.pastelTheme(false);
-        break;
-      case AppThemeMode.neon:
+      case 1:
         currentTheme = TapZenThemes.neonTheme(false);
         break;
-      case AppThemeMode.wood:
+      case 2:
         currentTheme = TapZenThemes.woodTheme(false);
+        break;
+      default:
+        currentTheme = TapZenThemes.pastelTheme(false);
         break;
     }
 

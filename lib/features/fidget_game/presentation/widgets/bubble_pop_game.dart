@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../core/services/game_feedback_service.dart';
+import 'package:flutter/services.dart';
 
 class BubblePopGame extends StatefulWidget {
   final Color primaryColor;
@@ -36,12 +36,12 @@ class _BubblePopGameState extends State<BubblePopGame> {
         score = poppedCount * 10;
       });
 
-      GameFeedbackService.onBubblePop();
+      HapticFeedback.heavyImpact();
       widget.onBubblePop();
 
       // Check if all bubbles popped
       if (poppedCount == 12) {
-        GameFeedbackService.onGameComplete();
+        HapticFeedback.mediumImpact();
         _showCompletionDialog();
       }
     }

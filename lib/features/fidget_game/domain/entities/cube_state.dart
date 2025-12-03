@@ -43,39 +43,39 @@ class CubeState extends Equatable {
   });
 
   factory CubeState.initial() {
-    return CubeState(
+    return const CubeState(
       sides: [
-        const CubeSide(
+        CubeSide(
           id: 1,
           action: 'tap',
           toggleState: false,
           interactionCount: 0,
         ),
-        const CubeSide(
+        CubeSide(
           id: 2,
           action: 'toggle',
           toggleState: false,
           interactionCount: 0,
         ),
-        const CubeSide(
+        CubeSide(
           id: 3,
           action: 'tap',
           toggleState: false,
           interactionCount: 0,
         ),
-        const CubeSide(
+        CubeSide(
           id: 4,
           action: 'slide',
           toggleState: false,
           interactionCount: 0,
         ),
-        const CubeSide(
+        CubeSide(
           id: 5,
           action: 'toggle',
           toggleState: false,
           interactionCount: 0,
         ),
-        const CubeSide(
+        CubeSide(
           id: 6,
           action: 'tap',
           toggleState: false,

@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../../core/theme/theme_manager.dart';
-import '../../core/services/notification_service.dart';
-import '../../core/services/game_feedback_service.dart';
 
 class SettingsScreen extends StatefulWidget {
-  final Function(AppThemeMode) onThemeChanged;
-  final AppThemeMode currentTheme;
+  final Function(int) onThemeChanged;
+  final int currentTheme;
 
   const SettingsScreen({
     super.key,
@@ -20,7 +17,6 @@ class SettingsScreen extends StatefulWidget {
 
 class _SettingsScreenState extends State<SettingsScreen> {
   late double hapticIntensity;
-  late bool breakRemindersEnabled;
   late bool soundEnabled;
 
   @override
@@ -35,16 +31,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
       hapticIntensity = prefs.getDouble('haptic_intensity') ?? 1.0;
       soundEnabled = prefs.getBool('sound_enabled') ?? true;
     });
-    breakRemindersEnabled =
-        await NotificationService.isBreakRemindersEnabled();
-    setState(() {});
   }
 
   Future<void> _saveHapticIntensity(double value) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setDouble('haptic_intensity', value);
     setState(() => hapticIntensity = value);
-    GameFeedbackService.onStressDecrease();
   }
 
   Future<void> _saveSoundEnabled(bool value) async {
@@ -53,25 +45,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
     setState(() => soundEnabled = value);
   }
 
-  Future<void> _saveBreakReminders(bool value) async {
-    await NotificationService.setBreakRemindersEnabled(value);
-    setState(() => breakRemindersEnabled = value);
-    if (value) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Break reminders enabled')),
-      );
-    }
-  }
-
-  void _saveTheme(AppThemeMode theme) {
+  void _saveTheme(int theme) {
     widget.onThemeChanged(theme);
+    final themeNames = ['Pastel', 'Neon', 'Wood'];
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Theme changed to ${theme.name}')),
+      SnackBar(content: Text('Theme changed to ${themeNames[theme]}')),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final gradientColors = [
+      [const Color(0xFFB8E6F5), const Color(0xFFFFC7E1), const Color(0xFFD5F4E6)],
+      [const Color(0xFF00FF88), const Color(0xFFFF006E), const Color(0xFF00D9FF)],
+      [const Color(0xFFA0522D), const Color(0xF5DEB3), const Color(0xFF8B4513)],
+    ];
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Settings'),
@@ -99,33 +88,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   children: [
                     ThemeCard(
                       name: 'Pastel',
-                      isSelected: widget.currentTheme == AppThemeMode.pastel,
-                      onTap: () => _saveTheme(AppThemeMode.pastel),
-                      gradientColors: const [
-                        Color(0xFFB8E6F5),
-                        Color(0xFFFFC7E1),
-                        Color(0xFFD5F4E6),
-                      ],
+                      isSelected: widget.currentTheme == 0,
+                      onTap: () => _saveTheme(0),
+                      gradientColors: gradientColors[0],
                     ),
                     ThemeCard(
                       name: 'Neon',
-                      isSelected: widget.currentTheme == AppThemeMode.neon,
-                      onTap: () => _saveTheme(AppThemeMode.neon),
-                      gradientColors: const [
-                        Color(0xFF00FF88),
-                        Color(0xFFFF006E),
-                        Color(0xFF00D9FF),
-                      ],
+                      isSelected: widget.currentTheme == 1,
+                      onTap: () => _saveTheme(1),
+                      gradientColors: gradientColors[1],
                     ),
                     ThemeCard(
                       name: 'Wood',
-                      isSelected: widget.currentTheme == AppThemeMode.wood,
-                      onTap: () => _saveTheme(AppThemeMode.wood),
-                      gradientColors: const [
-                        Color(0xFFA0522D),
-                        Color(0xF5DEB3),
-                        Color(0xFF8B4513),
-                      ],
+                      isSelected: widget.currentTheme == 2,
+                      onTap: () => _saveTheme(2),
+                      gradientColors: gradientColors[2],
                     ),
                   ],
                 ),
@@ -161,9 +138,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           ),
                           Text(
                             '${(hapticIntensity * 100).toStringAsFixed(0)}%',
-                            style: Theme.of(context)
-                                .textTheme
-                                .labelSmall,
+                            style: Theme.of(context).textTheme.labelSmall,
                           ),
                         ],
                       ),
@@ -205,37 +180,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           const Divider(),
 
-          // Notification Settings
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
-            child: Row(
-              children: [
-                const Icon(Icons.notifications),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Break Reminders',
-                        style: Theme.of(context).textTheme.bodyLarge,
-                      ),
-                      Text(
-                        'Get hourly reminders to take a fidget break',
-                        style: Theme.of(context).textTheme.labelSmall,
-                      ),
-                    ],
-                  ),
-                ),
-                Switch(
-                  value: breakRemindersEnabled,
-                  onChanged: _saveBreakReminders,
-                ),
-              ],
-            ),
-          ),
-          const Divider(),
-
           // About Section
           Padding(
             padding: const EdgeInsets.all(16.0),
@@ -249,13 +193,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
-                ListTile(
-                  title: const Text('Version'),
-                  subtitle: const Text('1.0.0'),
+                const ListTile(
+                  title: Text('Version'),
+                  subtitle: Text('1.0.0'),
                 ),
-                ListTile(
-                  title: const Text('App'),
-                  subtitle: const Text('TapZen - Digital Fidget Simulator'),
+                const ListTile(
+                  title: Text('App'),
+                  subtitle: Text('TapZen - Digital Fidget Simulator'),
                 ),
               ],
             ),

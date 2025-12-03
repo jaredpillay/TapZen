@@ -43,7 +43,6 @@ class NotificationService {
       importance: Importance.defaultImportance,
       priority: Priority.defaultPriority,
       enableVibration: true,
-      enableSound: true,
     );
 
     const DarwinNotificationDetails iOSDetails = DarwinNotificationDetails();
@@ -64,7 +63,7 @@ class NotificationService {
         'Take a few minutes to relax with TapZen',
         scheduledTime,
         notificationDetails,
-        androidScheduleMode: AndroidScheduleMode.exactAndAllowWhileIdle,
+        androidScheduleMode: AndroidScheduleMode.alarmClock,
         uiLocalNotificationDateInterpretation:
             UILocalNotificationDateInterpretation.absoluteTime,
       );

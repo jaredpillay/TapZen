@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
-import '../../../core/theme/theme_manager.dart';
 import '../widgets/fidget_cube.dart';
 import '../widgets/stress_meter.dart';
 
 class CubeScreen extends StatefulWidget {
-  final Function(AppThemeMode) onThemeChanged;
+  final Function(int) onThemeChanged;
 
   const CubeScreen({
     super.key,

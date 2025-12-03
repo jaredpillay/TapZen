@@ -114,7 +114,7 @@ class TapZenThemes {
           fontWeight: FontWeight.bold,
         ),
       ),
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: colorScheme.containerBackground,
         elevation: 4,
         shape: RoundedRectangleBorder(

@@ -5,7 +5,6 @@ import '../../domain/entities/stress_state.dart';
 import '../../domain/usecases/stress_usecases.dart';
 
 part 'game_event.dart';
-part 'stress_state.dart';
 
 class StressBloc extends Bloc<StressEvent, StressBlocState> {
   final DecreaseStress decreaseStress;
@@ -59,4 +58,34 @@ class StressBloc extends Bloc<StressEvent, StressBlocState> {
       (stress) => emit(StressLoaded(stress)),
     );
   }
+}
+
+// State Classes
+abstract class StressBlocState extends Equatable {
+  const StressBlocState();
+
+  @override
+  List<Object> get props => [];
+}
+
+class StressInitial extends StressBlocState {
+  const StressInitial();
+}
+
+class StressLoaded extends StressBlocState {
+  final StressState stressState;
+
+  const StressLoaded(this.stressState);
+
+  @override
+  List<Object> get props => [stressState];
+}
+
+class StressError extends StressBlocState {
+  final String message;
+
+  const StressError(this.message);
+
+  @override
+  List<Object> get props => [message];
 }

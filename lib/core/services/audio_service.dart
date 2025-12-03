@@ -18,9 +18,9 @@ class AudioService {
 
   static Future<void> playTapSound() async {
     try {
-      // Using a simple beep tone via AudioPlayer
-      // In production, load actual audio file: assets/sounds/tap.mp3
-      await _audioPlayer.play(AssetSource('sounds/tap.mp3')).catchError((_) {
+      // Load and play tap sound
+      await _audioPlayer.setAsset('assets/sounds/tap.mp3');
+      await _audioPlayer.play().catchError((_) {
         // Fallback if asset not found
       });
     } catch (e) {
@@ -30,7 +30,8 @@ class AudioService {
 
   static Future<void> playPopSound() async {
     try {
-      await _audioPlayer.play(AssetSource('sounds/pop.mp3')).catchError((_) {
+      await _audioPlayer.setAsset('assets/sounds/pop.mp3');
+      await _audioPlayer.play().catchError((_) {
         // Fallback if asset not found
       });
     } catch (e) {
@@ -40,7 +41,8 @@ class AudioService {
 
   static Future<void> playSpinSound() async {
     try {
-      await _audioPlayer.play(AssetSource('sounds/spin.mp3')).catchError((_) {
+      await _audioPlayer.setAsset('assets/sounds/spin.mp3');
+      await _audioPlayer.play().catchError((_) {
         // Fallback if asset not found
       });
     } catch (e) {
@@ -50,7 +52,8 @@ class AudioService {
 
   static Future<void> playToggleSound() async {
     try {
-      await _audioPlayer.play(AssetSource('sounds/toggle.mp3')).catchError((_) {
+      await _audioPlayer.setAsset('assets/sounds/toggle.mp3');
+      await _audioPlayer.play().catchError((_) {
         // Fallback if asset not found
       });
     } catch (e) {
